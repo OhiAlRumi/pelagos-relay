@@ -1,0 +1,12 @@
+{
+  "name": "pelagos-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first emergency coordination prototype for Vespera",
+  "scripts": {
+    "check": "node --check app.js && node --check db.js && node --check relay-protocol.js && node --check sw.js && node --check serve.mjs && node -e \"JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8'))\"",
+    "test": "node tests/relay-fixtures.test.js && node tests/relay-protocol.test.js && node tests/serve-smoke.test.js",
+    "serve": "node serve.mjs"
+  }
+}

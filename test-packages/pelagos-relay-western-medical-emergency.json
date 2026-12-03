@@ -1,0 +1,26 @@
+{
+  "protocol": "PELAGOS-RELAY",
+  "version": 1,
+  "packageId": "7bcb0a64-b8a8-4e76-9b0d-25f7a1e4d8c2",
+  "createdAt": "2026-12-01T07:55:00.000Z",
+  "originIslandId": "western",
+  "originNodeId": "VES-WEST-01",
+  "emergencyReports": [
+    {
+      "id": "d8917c22-4c5f-4d3e-8e91-2d3a5f7b9c10",
+      "islandId": "western",
+      "category": "MEDICAL",
+      "priority": "CRITICAL",
+      "title": "Urgent medicine needed at Westport Clinic",
+      "description": "A patient at Westport Clinic requires urgent emergency medicine. The local clinic has requested assistance from the Central Isles medical team. Please acknowledge this report and coordinate support when a safe transport route is available.",
+      "reporter": "Westport Clinic Duty Officer",
+      "status": "OPEN",
+      "createdAt": "2026-12-01T07:52:00.000Z",
+      "updatedAt": "2026-12-01T07:52:00.000Z",
+      "syncState": "PENDING",
+      "sourceNodeId": "VES-WEST-01"
+    }
+  ],
+  "routeReports": [],
+  "checksum": null
+}

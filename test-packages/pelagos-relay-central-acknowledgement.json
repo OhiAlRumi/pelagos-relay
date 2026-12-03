@@ -1,0 +1,23 @@
+{
+  "protocol": "PELAGOS-RELAY",
+  "version": 2,
+  "packageId": "8b1f7a63-7f30-4e93-9ca7-2b0d78e32d91",
+  "createdAt": "2026-12-01T10:30:00.000Z",
+  "originIslandId": "central",
+  "originNodeId": "VES-CENTRAL-01",
+  "emergencyReports": [],
+  "routeReports": [],
+  "acknowledgements": [
+    {
+      "id": "f1cf9b71-6c0f-4a86-9dd2-4417cb6ee0f1",
+      "emergencyId": "d8917c22-4c5f-4d3e-8e91-2d3a5f7b9c10",
+      "emergencyOriginIslandId": "western",
+      "acknowledgedByIslandId": "central",
+      "acknowledgedByNodeId": "VES-CENTRAL-01",
+      "acknowledgedBy": "Central Isles Operations Desk",
+      "acknowledgedAt": "2026-12-01T10:28:00.000Z",
+      "sourceNodeId": "VES-CENTRAL-01"
+    }
+  ],
+  "checksum": null
+}

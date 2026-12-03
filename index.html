@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="PELAGOS RELAY — offline-first emergency coordination for Vespera's island communities.">
+  <title>PELAGOS RELAY — Island Network</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="Pelagos Relay home">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 25c5-7 10-7 15 0s10 7 15 0M5 16c5-7 10-7 15 0s10 7 15 0"/><circle cx="20" cy="8" r="3"/></svg></span>
+        <span><strong>PELAGOS</strong><small>RELAY NETWORK</small></span>
+      </a>
+
+      <div class="nav-label">OPERATIONS</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="emergencies"><span class="nav-icon">✳</span>Emergency beacon <span class="nav-count" id="navEmergencyCount">0</span></button>
+        <button class="nav-item" data-view="routes"><span class="nav-icon">⌁</span>Route intelligence</button>
+        <button class="nav-item" data-view="relay"><span class="nav-icon">⇄</span>Ferry data relay</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="network-card">
+          <div class="network-card-top"><span class="network-dot"></span><span>LOCAL NODE ACTIVE</span></div>
+          <strong id="sidebarIsland">Western Isles</strong>
+          <small id="sidebarNode">Node: VES-WEST-01</small>
+          <div class="network-divider"></div>
+          <div class="network-foot"><span>Store &amp; forward</span><span class="network-check">✓</span></div>
+        </div>
+        <button class="nav-item settings-link" data-view="settings"><span class="nav-icon">⚙</span>System settings</button>
+        <div class="sidebar-footnote">VESPERA DIGITAL INFRASTRUCTURE<br>FIELD PROTOTYPE · v1.0.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="mobile-brand-mark">P</span><strong>PELAGOS RELAY</strong></div>
+        <div class="topbar-context"><span class="eyebrow">REPUBLIC OF VESPERA</span><span class="topbar-divider">/</span><span id="topbarPage">Overview</span></div>
+        <div class="topbar-actions">
+          <label class="island-select-wrap"><span class="sr-only">Current island</span><select id="islandSelect" aria-label="Current island"><option value="western">Western Isles · UTC+3</option><option value="central">Central Isles · UTC+4</option><option value="eastern">Eastern Isles · UTC+5</option></select></label>
+          <button class="connection-pill" id="connectionPill" title="Toggle offline simulation"><span class="connection-dot"></span><span id="connectionText">ONLINE</span><span class="pill-toggle">↔</span></button>
+          <button class="primary-button top-create" id="topCreateButton"><span>＋</span> New emergency</button>
+        </div>
+      </header>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-item active" data-view="dashboard">Overview</button>
+        <button class="mobile-nav-item" data-view="emergencies">Emergencies</button>
+        <button class="mobile-nav-item" data-view="routes">Routes</button>
+        <button class="mobile-nav-item" data-view="relay">Relay</button>
+        <button class="mobile-nav-item" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="offline-banner" id="offlineBanner" hidden><span class="offline-banner-icon">⌁</span><div><strong>OFFLINE MODE</strong><span>Your reports are being saved on this device. Relay or sync when a connection becomes available.</span></div><button id="dismissOffline" aria-label="Dismiss offline notice">×</button></div>
+
+      <section class="page-content" id="viewRoot" aria-live="polite">
+        <!-- Views are rendered by app.js -->
+      </section>
+
+      <footer class="app-footer"><span>PELAGOS RELAY <span class="footer-dot">•</span> BUILT FOR DISCONNECTED COMMUNITIES</span><span id="footerClock">VESPERA LOCAL TIME</span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="emergencyDialog" aria-labelledby="emergencyDialogTitle">
+    <form id="emergencyForm" class="modal-card">
+      <div class="modal-heading"><div><span class="eyebrow">EMERGENCY BEACON</span><h2 id="emergencyDialogTitle">Create a report</h2><p>This report is saved locally first, even without internet.</p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label class="field"><span>Emergency category</span><select name="category" required><option value="MEDICAL">Medical emergency</option><option value="FIRE">Fire</option><option value="FOOD_WATER">Food &amp; water shortage</option><option value="MISSING_PERSON">Missing person</option><option value="NATURAL_DISASTER">Natural disaster</option><option value="OTHER">Other</option></select></label>
+        <label class="field"><span>Priority</span><select name="priority" required><option value="CRITICAL">Critical</option><option value="HIGH">High</option><option value="MEDIUM" selected>Medium</option><option value="LOW">Low</option></select></label>
+        <label class="field field-full"><span>Short title</span><input name="title" maxlength="90" placeholder="e.g. Urgent medicine needed at East Clinic" required></label>
+        <label class="field field-full"><span>What happened?</span><textarea name="description" rows="4" maxlength="700" placeholder="Add the details responders need to know..." required></textarea></label>
+        <label class="field"><span>Reported by</span><input name="reporter" maxlength="60" placeholder="Name or role"></label>
+        <label class="field"><span>Island</span><input id="emergencyIslandLabel" disabled></label>
+      </div>
+      <div class="modal-actions"><span class="local-save-note"><span class="mini-check">✓</span> Local-first save enabled</span><button type="button" class="secondary-button" data-close-dialog>Cancel</button><button type="submit" class="primary-button">Save emergency <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="routeDialog" aria-labelledby="routeDialogTitle">
+    <form id="routeForm" class="modal-card compact-modal">
+      <div class="modal-heading"><div><span class="eyebrow">ROUTE INTELLIGENCE</span><h2 id="routeDialogTitle">Submit route report</h2><p>Only authorized local operators should publish safety updates.</p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label class="field field-full"><span>Ferry route</span><select name="routeId" required id="routeSelect"></select></label>
+        <label class="field"><span>Route status</span><select name="status" required><option value="OPEN">Open — reported safe</option><option value="CAUTION">Caution</option><option value="CLOSED">Closed</option></select></label>
+        <label class="field"><span>Reported by</span><input name="reportedBy" maxlength="60" placeholder="Harbor authority / operator" required></label>
+        <label class="field field-full"><span>Additional notes</span><textarea name="notes" rows="3" maxlength="300" placeholder="Conditions, source, or restrictions..."></textarea></label>
+      </div>
+      <div class="modal-actions"><span class="local-save-note"><span class="mini-check">✓</span> Timestamped in UTC</span><button type="button" class="secondary-button" data-close-dialog>Cancel</button><button type="submit" class="primary-button">Publish report <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="importDialog" aria-labelledby="importDialogTitle">
+    <form id="importForm" class="modal-card compact-modal">
+      <div class="modal-heading"><div><span class="eyebrow">FERRY DATA RELAY</span><h2 id="importDialogTitle">Receive a data package</h2><p>Choose a PELAGOS JSON package received from another island.</p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">×</button></div>
+      <label class="file-drop" for="relayFile"><span class="file-drop-icon">⇧</span><strong>Select relay package</strong><small>PELAGOS JSON package · .json</small><input id="relayFile" type="file" accept="application/json,.json"></label>
+      <div class="selected-file" id="selectedRelayFile" hidden>
+        <span class="selected-file-icon">▤</span>
+        <span class="selected-file-name" id="selectedRelayFileName">No file selected</span>
+        <button type="button" class="clear-file-button" id="clearRelayFile" aria-label="Remove selected file">Remove</button>
+      </div>
+      <div class="modal-actions"><span class="local-save-note"><span class="mini-check">✓</span> Duplicate-safe import</span><button type="button" class="secondary-button" data-close-dialog>Cancel</button><button type="submit" class="primary-button">Import package <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

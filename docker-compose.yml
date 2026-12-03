@@ -1,0 +1,7 @@
+services:
+  pelagos-web:
+    build: .
+    container_name: pelagos-relay-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

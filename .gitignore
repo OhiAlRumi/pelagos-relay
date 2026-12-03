@@ -1,0 +1,16 @@
+# Local dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
